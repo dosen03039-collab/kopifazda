@@ -1,0 +1,6 @@
+# --- Hanya bila situs ditaruh di Netlify ---
+# 1) Pasang server Node di Render/Railway dulu (lihat INSTALASI.md, bagian "Netlify").
+# 2) Ganti alamat di bawah dengan alamat server Anda, lalu HAPUS tanda # di depannya.
+#/api/*  https://NAMA-APP-ANDA.onrender.com/api/:splat  200
+# Wajib ada, agar /admin dan /thanks tidak 404 saat halaman dimuat ulang:
+/*  /index.html  200

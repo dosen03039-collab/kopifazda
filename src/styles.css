@@ -322,3 +322,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ink)}
 .clr .qty span{min-width:2rem}
 .clr .trash{justify-content:center;width:100%}
 .qty span{font-variant-numeric:tabular-nums}
+
+/* Lencana jumlah: angka dipusatkan dengan grid (bukan line-height) dan ukuran sudah termasuk border */
+.badge{box-sizing:border-box;display:grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3rem;line-height:1;font-size:.7rem;font-variant-numeric:tabular-nums}
+.badge{padding-top:-10rem} /* angka Figtree duduk sedikit di atas tengah kotaknya: diimbangi agar pas di tengah lingkaran */

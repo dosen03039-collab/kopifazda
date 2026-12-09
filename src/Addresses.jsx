@@ -19,6 +19,15 @@ function useWilayah(path) {
   return st
 }
 
+const ICON = {
+  pin: <><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></>,
+  star: <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />,
+  trash: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />,
+}
+const Ic = ({ n }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{ICON[n]}</svg>
+// Baris wilayah di bawah nama jalan: Kelurahan, Kec. X, Kota, Provinsi 40135
+const regionLine = (a) => [a.village, a.district && `Kec. ${a.district}`, a.city, a.province].filter(Boolean).join(', ') + (a.postalCode ? ` ${a.postalCode}` : '')
+
 const BLANK = { label: 'Rumah', street: '', postalCode: '' }
 
 // Buku alamat pembeli (menu Akun). Alamat dipilih saat memesan dengan "Antar ke alamat".
@@ -67,16 +76,35 @@ export default function Addresses({ addresses, reload }) {
     <div className="panel">
       <h2 className="h2s">Alamat saya</h2>
       {!addresses.length && !open && <p className="muted">Belum ada alamat. Simpan alamat agar tinggal memilihnya saat memesan.</p>}
-      {addresses.map((a) => (
-        <div className="addr" key={a.id}>
-          <div className="addr-top"><b>{a.label}</b>{a.isDefault && <span className="tag">Utama</span>}</div>
-          <span className="muted">{a.address}</span>
-          <div className="actions">
-            {!a.isDefault && <button type="button" className="link" onClick={() => makeDefault(a.id)}>Jadikan utama</button>}
-            <button type="button" className="link" onClick={() => remove(a)}>Hapus</button>
-          </div>
-        </div>
-      ))}
+      <div className="alist">
+        {addresses.map((a) => (
+          <article className={'ac' + (a.isDefault ? ' def' : '')} key={a.id}>
+            <span className="ac-ico" aria-hidden><Ic n={a.isDefault ? 'star' : 'pin'} /></span>
+            <div className="ac-body">
+              <div className="ac-title">
+                <b>{a.label}</b>
+                {a.isDefault && <span className="ac-main"><Ic n="star" />Utama</span>}
+              </div>
+              {a.street ? (
+                <>
+                  <span className="ac-street">{a.street}</span>
+                  <span className="ac-region">{regionLine(a)}</span>
+                </>
+              ) : <span className="ac-street">{a.address}</span>}
+              <div className="ac-act">
+                {!a.isDefault && (
+                  <button type="button" className="chipbtn set" aria-label={`Jadikan alamat ${a.label} sebagai alamat utama`} onClick={() => makeDefault(a.id)}>
+                    <Ic n="star" />Jadikan utama
+                  </button>
+                )}
+                <button type="button" className="chipbtn del" aria-label={`Hapus alamat ${a.label}`} onClick={() => remove(a)}>
+                  <Ic n="trash" />Hapus
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
       {err && <p className="err" role="alert">{err}</p>}
       {open ? (
         <form className="stack" onSubmit={add}>
